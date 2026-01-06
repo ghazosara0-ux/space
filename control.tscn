@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbsbr0874gf5"]
+
+[ext_resource type="Texture2D" uid="uid://83c4snlfalou" path="res://photo/note book.png" id="1_0fbet"]
+[ext_resource type="Texture2D" uid="uid://cubfll1a5qx2x" path="res://photo/زر البداية .png" id="2_qtu10"]
+
+[sub_resource type="GDScript" id="GDScript_62e2m"]
+script/source = "extends Control
+
+func _ready():
+	
+	$playButton.pressed.connect(_on_play_pressed)
+	
+
+
+func _on_play_pressed():
+	get_tree().change_scene_to_file(\"res://main.tscn\") 
+"
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_62e2m")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 5.0
+offset_right = 3189.0
+offset_bottom = 2231.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_0fbet")
+stretch_mode = 4
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="playButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 609.0
+offset_top = 652.0
+offset_right = 806.0
+offset_bottom = 740.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_qtu10")
